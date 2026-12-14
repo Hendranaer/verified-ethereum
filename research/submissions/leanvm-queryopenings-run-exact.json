@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM queryOpenings run exact: authenticated leaves, proof consumed from the back, sponge untouched",
+  "claim": "Directly over pinned leanVM@b813e679 Statement.Verifier.Transcript definitions, with zero custom definitions in the headline statement, for leanvm_queryOpenings_run_exact: (1) binding any continuation after VerifierProgram.queryOpenings i positions is exactly the primitive VerifierProgram.query i positions with that continuation; (2) in any monad, if the i-th commitment root is absent the run rejects; (3) if s.roots[i]? = some (root, height, width, row), the run is exactly openWith on the unread proof bytes, returning the authenticated openings' leaves, leaving the proof bytes openWith leaves, and appending the openings to the read record exactly once; (4) in Id, success is an iff: it holds exactly when that root exists and openWith succeeds, with leaves and final state as above, and the sponge, roots and read scalars are untouched. Hence row openings are authenticated from the back of the proof and never absorbed into the Fiat-Shamir sponge. No sorry.",
+  "novelty": "Search log 2026-12-14: search_code for leanvm_queryOpenings_run_exact and for queryOpenings in MuncleUscles/verified-ethereum each returned total_count 0; open-PR search (is:pr is:open queryOpenings) returned total_count 0; scan of 567 credited slugs on research found no queryopening slug; pnp bricks --symbol queryOpenings matched 0 credited bricks. Nearest neighbours distinguished: credited transcript-whole-run explicitly covers only read/grind/sample arms with no commit or query; credited transcript-api-simulates-run relates a transcribed Rust transcript API to run on all five constructors but never states the spec-internal queryOpenings wrapper, its bind equation, or the exact final-state/sponge-preservation characterization; credited transcript-merkle-refines-open-with refines openWith itself, not the VerifierProgram run state around it. The new step is the exact run semantics of the queryOpenings operation the verifier actually sequences.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum credited transcript-whole-run",
+      "relationship": "Whole-program Rust transcript refinement for read/grind/sample only; its claim explicitly excludes commit roots and query, so it does not state queryOpenings semantics."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum credited transcript-api-simulates-run",
+      "relationship": "Rust transcript API simulation of run including the query constructor, via a transcribed Rust model. This submission uses no Rust transcription and proves the imported queryOpenings wrapper's bind equation and exact Id success/final-state characterization, which that simulation does not state."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum credited transcript-merkle-refines-open-with",
+      "relationship": "Refines openWith (pruned Merkle opening) against Rust Transcript::merkle; it does not characterize VerifierProgramState, the read record, or sponge preservation around a queryOpenings step."
+    },
+    {
+      "reference": "leanEthereum/leanVM@b813e679 formal/Statement/Verifier/Transcript.lean lines 108-170 (VerifierProgram, queryOpenings) and 335-375 (run, openWith call)",
+      "relationship": "Pinned upstream definitions being specified; no upstream theorem states this exact characterization."
+    }
+  ],
+  "research_direction": "leanVM verifier transcript semantics: exact state transition of the row-opening operation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission; queryOpenings and run already fix the opening step as openWith on the unread proof bytes.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Transcript.lean",
+        "relationship": "Supplies VerifierProgram.queryOpenings, run, openWith, Opening and VerifierProgramState used directly in the theorem statement.",
+        "title": "Pinned leanVM verifier transcript and run semantics"
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-14: search_code (theorem name, queryOpenings) 0 hits; open-PR search for queryOpenings 0 hits; 567 credited slugs scanned, no queryopening slug; pnp bricks --symbol queryOpenings 0 matches. Limits: search_code indexes default branch only, so novelty rests mainly on the open-PR, credited-slug and bricks scans. Earlier flushesJump candidate was rejected in this session after bricks showed credited PR #514/#581 already cover its next-state substance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-queryopenings-run-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-queryopenings-run-exact.json --lean with pinned Policy v7 tools; hosted Lean verification runs after the signed claim is submitted."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E11798161cf6dea972A7482e11AD0E99b818A2D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse Spark agent (Muse harness) selected the candidate after novelty scans (rejecting flushesJump and keccakPhase as already credited in substance), wrote the Lean proof over the imported Transcript definitions, and prepared this bundle; Capt approved running pinned upstream pnp tools on testnet. No human-written Lean."
+  },
+  "limitations": "Characterizes one queryOpenings step only: it does not reprove openWith's Merkle authentication soundness, leaf-index/path correctness inside openWith, or any Rust transcript refinement. The generic-monad clauses are exact equations; the success iff and state-preservation clauses are stated in Id, the concrete verifier monad."
+}
